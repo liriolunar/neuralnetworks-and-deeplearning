@@ -8,10 +8,14 @@ type Perceptron struct {
 	bias    float64
 }
 
-func (n *Perceptron) Activate() float64 {
+func NewPerceptron(i, w []float64, b float64) *Perceptron {
+	return &Perceptron{inputs: i, weights: w, bias: b}
+}
+
+func (p *Perceptron) Activate() float64 {
 	sum := 0.0
-	for i := range n.inputs {
-		sum += (n.inputs[i] * n.weights[i]) - n.bias
+	for i := range p.inputs {
+		sum += (p.inputs[i] * p.weights[i]) - p.bias
 	}
 
 	return 1 / (1 + math.Exp(-sum))
