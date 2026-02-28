@@ -23,7 +23,7 @@ func (p *Perceptron) Z() float64 {
 	return sum
 }
 
-func (p *Perceptron) Activate() float64 {
+func (p *Perceptron) Activate() int64 {
 	if p.Z() > 0 {
 		return 1
 	} else {
