@@ -39,5 +39,6 @@
 - Achar um learning rate ideal para o algoritmo, que se equilibre
 - enquanto `ΔC` representa a variação do custo, `∇C` representa um conjunto de todas as derivadas parciais da função de custo em relação a todos os pesos w e vieses b
 - `∇C ˜= ΔC * Δv` -- `∆v = (∆v1, .. ., ∆vm)ˆT`
+- nabla C (`ΔC`) é basicamente um vetor que determina para a direção de subida mais íngrime, ao negativarmos essa equação estamos dizendo que queremos a direção de descida mais íngrime
 - Sendo `∇C` o vetor: `∇C -= (C∂/v1, ..., C∂/vm)ˆT`
 - Para um caso de duas variáveis: `∆v = −η∇C`
