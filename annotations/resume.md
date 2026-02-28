@@ -42,3 +42,5 @@
 - nabla C (`ΔC`) é basicamente um vetor que determina para a direção de subida mais íngrime, ao negativarmos essa equação estamos dizendo que queremos a direção de descida mais íngrime
 - Sendo `∇C` o vetor: `∇C -= (C∂/v1, ..., C∂/vm)ˆT`
 - Para um caso de duas variáveis: `∆v = −η∇C`
+
+![gradient_descent_update.png](./img/gradient_descent_update.png)
