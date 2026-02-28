@@ -37,7 +37,7 @@ func (p *Perceptron) ActivateSigmoid() float64 {
 
 func (p *Perceptron) ToString() {
 	fmt.Printf("\nbias = %f\n", p.Bias)
-	fmt.Printf("activated = %f\n", p.Activate())
+	fmt.Printf("activated = %i\n", p.Activate())
 	fmt.Printf("sigmoid activated = %f\n", p.ActivateSigmoid())
 	for i := range p.Inputs {
 		fmt.Printf("(input %f -> weight %f)\n", p.Inputs[i], p.Weights[i])
