@@ -10,3 +10,12 @@ class Network(object):
     def __repr__(self):
         cls = self.__class__.__name__
         return f"{cls}(num_layers={self.num_layers!r}, biases={self.biases!r}, weights={self.weights!r})"
+
+    def feedForward(self, a):
+        for b, w in zip(self.biases, self.weights):
+            a = sigmoid(np.dot(w, a) + b)
+        return a
+
+
+def sigmoid(z):
+    return 1.0 / (1.0 + np.exp(-z))
