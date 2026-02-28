@@ -24,8 +24,7 @@ func (p *Perceptron) Z() float64 {
 }
 
 func (p *Perceptron) Activate() float64 {
-	z := p.Z()
-	if z > 0 {
+	if p.Z() > 0 {
 		return 1
 	} else {
 		return 0
@@ -33,8 +32,7 @@ func (p *Perceptron) Activate() float64 {
 }
 
 func (p *Perceptron) ActivateSigmoid() float64 {
-	output := 1 / (1 + math.Exp(-p.Z()))
-	return output
+	return 1 / (1 + math.Exp(-p.Z()))
 }
 
 func (p *Perceptron) ToString() {
