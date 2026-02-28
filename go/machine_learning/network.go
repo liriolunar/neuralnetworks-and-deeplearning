@@ -1,6 +1,8 @@
 package nn
 
-import "math/rand/v2"
+import (
+	"math/rand/v2"
+)
 
 type NeuralNetwork struct {
 	Neurons []Perceptron
@@ -22,4 +24,18 @@ func GenerateRandomNetwork(neuronsQty, inputsQty uint64) *NeuralNetwork {
 		neurons[i] = *NewPerceptron(inputs, weights, bias)
 	}
 	return &NeuralNetwork{Neurons: neurons}
+}
+
+func (nn *NeuralNetwork) FeedForward() {
+
+}
+
+type Network struct {
+	Layers          uint64
+	Biases, Weights []float64
+}
+
+func NewNetwork(perceptrons []float64) *Network {
+	size := len(perceptrons)
+	return &Network{Layers: size, Biases: , Weights: }
 }

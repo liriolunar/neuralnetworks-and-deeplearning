@@ -1,5 +1,11 @@
 package main
 
+import (
+	"fmt"
+
+	nn "github.com/neuralnetworks-and-deeplearning/machine_learning"
+)
+
 func main() {
 	// neuralNetwork := nn.GenerateRandomNetwork(200, 300)
 
@@ -16,4 +22,7 @@ func main() {
 	// 	neuralNetwork.Neurons[i].ToString()
 	// 	fmt.Println("=========================================")
 	// }
+
+	network := nn.NewNetwork([]float64{10.20, 20.0})
+	fmt.Println(*network)
 }
