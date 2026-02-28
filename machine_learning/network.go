@@ -14,9 +14,10 @@ func GenerateRandomNetwork(neuronsQty, inputsQty uint64) *NeuralNetwork {
 	neurons := make([]Perceptron, neuronsQty)
 	for i := range neuronsQty {
 		inputs, weights := make([]float64, inputsQty), make([]float64, inputsQty)
-		bias := rand.Float64()
+		bias := (rand.Float64() * 2) - 1
 		for j := range inputsQty {
-			inputs[j], weights[j] = rand.Float64(), rand.Float64()
+			inputs[j] = (rand.Float64() * 2) - 1
+			weights[j] = (rand.Float64() * 2) - 1
 		}
 		neurons[i] = *NewPerceptron(inputs, weights, bias)
 	}
