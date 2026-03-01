@@ -60,7 +60,7 @@ func (nn *Network) String() string {
 
 func (nn *Network) FeedForward(a float64) {
 	for b, w := range god.Zip(nn.Biases, nn.Weights) {
-		a = sigmoid()
+		god.Dot(b, w)
 	}
 }
 

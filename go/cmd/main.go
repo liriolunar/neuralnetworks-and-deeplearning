@@ -1,9 +1,13 @@
 package main
 
 import (
-	nn "github.com/luiztapioca/neuralnetworks-and-deeplearning/neuralnetwork"
+	god "github.com/luiztapioca/neuralnetworks-and-deeplearning/data"
 )
 
 func main() {
-	nn.NewNetwork([]int{1, 2, 3}).FeedForward(1.0)
+	god.Dot([]float64{1, 1, 1, 1},
+		[][]float64{{1, 1, 1, 1},
+			{1, 1, 1, 1},
+			{1, 1, 1, 1},
+			{1, 1, 1, 1}})
 }
