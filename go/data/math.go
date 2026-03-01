@@ -3,14 +3,19 @@ package god
 /*
 Function to multiply a vector (v) of size n by a matrix (m) of size m*n
 */
-func Dot(vec []float64, matrix [][]float64) []float64 {
-	arr := make([]float64, len(vec))
-	for i := range vec {
+func Dot(a []float64, w [][]float64) []float64 {
+	size := len(w)
+	product := make([]float64, size)
+	for i := range w {
 		var sum float64 = 0
-		for j := range matrix[i] {
-			sum += matrix[i][j] * vec[j]
+		if len(w[i]) != len(a) {
+			panic("arrays with incompatible lenght")
 		}
-		arr[i] = sum
+
+		for j := range a {
+			sum += w[i][j] * a[j]
+		}
+		product[i] = sum
 	}
-	return arr
+	return product
 }

@@ -58,10 +58,15 @@ func (nn *Network) String() string {
 	return res
 }
 
-func (nn *Network) FeedForward(a float64) {
-	for b, w := range god.Zip(nn.Biases, nn.Weights) {
-		god.Dot(b, w)
+func (nn *Network) FeedForward(a []float64) []float64 {
+	for i := 0; i < nn.Layers-1; i++ {
+		z := god.Dot(a, nn.Weights[i])
+		for j := range z {
+			z[j] = sigmoid(z[j] + nn.Biases[i][j])
+		}
+		a = z
 	}
+	return a
 }
 
 func sigmoid(z float64) float64 {
