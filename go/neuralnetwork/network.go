@@ -30,12 +30,8 @@ func (nn *NeuralNetwork) FeedForward() {
 
 }
 
-type Network struct {
-	Layers          uint64
-	Biases, Weights []float64
-}
-
-func NewNetwork(perceptrons []float64) *Network {
-	size := len(perceptrons)
-	return &Network{Layers: size, Biases: , Weights: }
+func (nn *NeuralNetwork) ToString() {
+	for i := range nn.Neurons {
+		nn.Neurons[i].ToString()
+	}
 }
