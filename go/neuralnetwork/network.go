@@ -15,15 +15,15 @@ func NewNetwork(sizes []uint64) *Network {
 	size := uint64(len(sizes))
 
 	layers := size
-	biases := make([][]float64, size-1)
-	weights := make([][]float64, size-1)
 
+	biases := make([][]float64, size-1)
 	for i, v := range sizes[1:] {
 		biases[i] = god.NewRandF64Slice(v)
 	}
 
+	weights := make([][]float64, size)
 	for m, n := range god.Zip(sizes[:len(sizes)-1], sizes[1:]) {
-		weights = append(weights, god.NewRandF642dSlice(m, n)...)
+		weights = god.NewRandF642dSlice(n, m)
 	}
 
 	return &Network{
