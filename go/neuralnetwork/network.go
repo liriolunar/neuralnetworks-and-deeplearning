@@ -2,6 +2,7 @@ package nn
 
 import (
 	"fmt"
+	"math"
 
 	god "github.com/luiztapioca/neuralnetworks-and-deeplearning/data"
 )
@@ -47,10 +48,22 @@ func (nn *Network) String() string {
 		numConnections := len(nn.Weights[i][0])
 		totalWeights := numNeurons * numConnections
 
-		res += fmt.Sprintf("> Weights (%d total, %d neurons x %d connections): %v\n", totalWeights, numNeurons, numConnections, nn.Weights[i])
-		res += fmt.Sprintf("> Biases (%d): %v\n", numBiases, nn.Biases[i])
+		res += fmt.Sprintf(
+			"> Weights (%d total, %d neurons x %d connections):\n%v\n",
+			totalWeights, numNeurons, numConnections, nn.Weights[i])
+		res += fmt.Sprintf("> Biases (%d):\n%v\n", numBiases, nn.Biases[i])
 		res += "\n"
 	}
 
 	return res
+}
+
+func (nn *Network) FeedForward(a float64) {
+	for b, w := range god.Zip(nn.Biases, nn.Weights) {
+		a = sigmoid()
+	}
+}
+
+func sigmoid(z float64) float64 {
+	return 1.0 / (1.0 + math.Exp(-z))
 }
