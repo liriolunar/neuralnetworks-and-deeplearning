@@ -10,3 +10,18 @@ func NewRandF64Slice(size uint64) []float64 {
 
 	return arr
 }
+
+func NewRandF642dSlice(m, n uint64) [][]float64 {
+	rows := make([][]float64, m)
+	data := make([]float64, m*n)
+
+	for i := range m {
+		rows[i] = data[i*n : (i+1)*n]
+	}
+
+	for i := range data {
+		data[i] = rand.Float64()
+	}
+
+	return rows
+}

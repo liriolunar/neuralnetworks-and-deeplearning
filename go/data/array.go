@@ -2,10 +2,10 @@ package god
 
 import "iter"
 
-func Zip[T, U any](a []T, b []U) iter.Seq2[T, U] {
-	return func(yield func(T, U) bool) {
-		for i := 0; i < min(len(a), len(b)); i++ {
-			if !yield(a[i], b[i]) {
+func Zip[M, N any](m []M, n []N) iter.Seq2[M, N] {
+	return func(yield func(M, N) bool) {
+		for i := 0; i < min(len(m), len(n)); i++ {
+			if !yield(m[i], n[i]) {
 				return
 			}
 		}
