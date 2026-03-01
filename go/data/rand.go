@@ -2,7 +2,7 @@ package god
 
 import "math/rand/v2"
 
-func NewRandF64Slice(size uint64) []float64 {
+func NewRandF64Slice(size int) []float64 {
 	arr := make([]float64, size)
 	for i := range size {
 		arr[i] = rand.Float64()
@@ -11,7 +11,7 @@ func NewRandF64Slice(size uint64) []float64 {
 	return arr
 }
 
-func NewRandF642dSlice(m, n uint64) [][]float64 {
+func NewRandF642dSlice(m, n int) [][]float64 {
 	rows := make([][]float64, m)
 	data := make([]float64, m*n)
 

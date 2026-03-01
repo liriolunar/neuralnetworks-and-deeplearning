@@ -1,9 +1,11 @@
 package main
 
 import (
+	"fmt"
+
 	nn "github.com/luiztapioca/neuralnetworks-and-deeplearning/neuralnetwork"
 )
 
 func main() {
-	nn.NewNetwork([]uint64{2, 2}).ToString()
+	fmt.Println(nn.NewNetwork([]int{30, 10, 3, 1}).String())
 }

@@ -7,23 +7,24 @@ import (
 )
 
 type Network struct {
-	Layers          uint64
-	Biases, Weights [][]float64
+	Layers  int
+	Biases  [][]float64
+	Weights [][][]float64
 }
 
-func NewNetwork(sizes []uint64) *Network {
-	size := uint64(len(sizes))
+func NewNetwork(sizes []int) *Network {
+	numLayers := len(sizes)
 
-	layers := size
+	layers := numLayers
 
-	biases := make([][]float64, size-1)
+	biases := make([][]float64, numLayers-1)
 	for i, v := range sizes[1:] {
 		biases[i] = god.NewRandF64Slice(v)
 	}
 
-	weights := make([][]float64, size)
-	for m, n := range god.Zip(sizes[:len(sizes)-1], sizes[1:]) {
-		weights = god.NewRandF642dSlice(n, m)
+	weights := make([][][]float64, numLayers-1)
+	for i := 0; i < numLayers-1; i++ {
+		weights[i] = god.NewRandF642dSlice(sizes[i+1], sizes[i])
 	}
 
 	return &Network{
@@ -33,10 +34,23 @@ func NewNetwork(sizes []uint64) *Network {
 	}
 }
 
-func (n *Network) ToString() {
-	fmt.Println(n.Layers)
-	for i := range n.Layers - 1 {
-		fmt.Println(n.Biases[i])
-		fmt.Println(n.Weights[i])
+func (nn *Network) String() string {
+	res := fmt.Sprintf("Network with %d layers\n", nn.Layers)
+	res += "==================================\n\n"
+
+	for i := 0; i < nn.Layers-1; i++ {
+		res += fmt.Sprintf("[Layer %d of %d]\n", i+2, nn.Layers)
+
+		numBiases := len(nn.Biases[i])
+
+		numNeurons := len(nn.Weights[i])
+		numConnections := len(nn.Weights[i][0])
+		totalWeights := numNeurons * numConnections
+
+		res += fmt.Sprintf("> Weights (%d total, %d neurons x %d connections): %v\n", totalWeights, numNeurons, numConnections, nn.Weights[i])
+		res += fmt.Sprintf("> Biases (%d): %v\n", numBiases, nn.Biases[i])
+		res += "\n"
 	}
+
+	return res
 }
