@@ -19,11 +19,13 @@ func NewNetwork(sizes []int) *Network {
 	layers := numLayers
 
 	biases := make([][]float64, numLayers-1)
+
 	for i, v := range sizes[1:] {
 		biases[i] = god.NewRandF64Slice(v)
 	}
 
 	weights := make([][][]float64, numLayers-1)
+
 	for i := 0; i < numLayers-1; i++ {
 		weights[i] = god.NewRandF642dSlice(sizes[i+1], sizes[i])
 	}
@@ -61,9 +63,11 @@ func (nn *Network) String() string {
 func (nn *Network) FeedForward(a []float64) []float64 {
 	for i := 0; i < nn.Layers-1; i++ {
 		z := god.Dot(a, nn.Weights[i])
+
 		for j := range z {
 			z[j] = sigmoid(z[j] + nn.Biases[i][j])
 		}
+
 		a = z
 	}
 	return a
