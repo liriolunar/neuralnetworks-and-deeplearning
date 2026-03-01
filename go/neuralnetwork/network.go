@@ -1,9 +1,7 @@
 package nn
 
 import (
-	"fmt"
-
-	god "github.com/neuralnetworks-and-deeplearning/math"
+	god "github.com/neuralnetworks-and-deeplearning/data"
 )
 
 // type NeuralNetwork struct {
@@ -46,15 +44,13 @@ type Network struct {
 func NewNetwork(sizes []uint64) *Network {
 	size := uint64(len(sizes))
 
-	// layers := size
+	layers := size
 	biases := make([][]float64, size-1)
-	// weights := make([][]float64, size-1)
+	weights := make([][]float64, size-1)
 
 	for i, v := range sizes[1:] {
 		biases[i] = god.NewRandF64Slice(v)
 	}
-
-	fmt.Println(biases)
 
 	return &Network{}
 }
