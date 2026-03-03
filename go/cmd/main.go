@@ -3,11 +3,16 @@ package main
 import (
 	"fmt"
 
+	god "github.com/luiztapioca/neuralnetworks-and-deeplearning/data"
 	nn "github.com/luiztapioca/neuralnetworks-and-deeplearning/neuralnetwork"
 )
 
 func main() {
-	nn := nn.NewNetwork([]int{1, 2, 3})
-	a := nn.FeedForward([]float64{1})
+	nn := nn.NewNetwork([]int{784, 4, 10})
+
+	fmt.Println(nn.String())
+
+	fmt.Println("depois do feed forward")
+	a := nn.FeedForward(god.NewRandF64Slice(784))
 	fmt.Println(a)
 }

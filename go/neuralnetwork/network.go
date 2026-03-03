@@ -76,3 +76,34 @@ func (nn *Network) FeedForward(a []float64) []float64 {
 func sigmoid(z float64) float64 {
 	return 1.0 / (1.0 + math.Exp(-z))
 }
+
+/*
+ * Stochastic Gradient Descent (SGD)
+ * can be used to sped-up learning by
+ * the idea is to compute a estimate
+ * for cost function in a mini-batch
+ * of inputs randomly chosen x_1,...,x_n
+ * basically is an array of random inputs
+ *
+ * training_data: array of inputs
+ * epochs: number of passes in the training data
+ * mini_batch_size: size of the group that will estimate the cost
+ * eta: learning rate
+ * test_data: tuple of values with a desired output
+ */
+func SGD(, test_data, eta float64, epochs, mini_batch_size int) {
+	panic("TODO")
+}
+
+type Pair struct {
+	K []float64
+	V int
+}
+
+/*
+ * mini_batch
+ * eta
+ */
+func update_mini_batch() {
+	panic("TODO")
+}
