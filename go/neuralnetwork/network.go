@@ -91,7 +91,11 @@ func sigmoid(z float64) float64 {
  * eta: learning rate
  * test_data: tuple of values with a desired output
  */
-func SGD(, test_data, eta float64, epochs, mini_batch_size int) {
+func SGD(
+	training_data []float64,
+	test_data []Pair,
+	eta float64,
+	epochs, mini_batch_size int) {
 	panic("TODO")
 }
 
@@ -104,6 +108,6 @@ type Pair struct {
  * mini_batch
  * eta
  */
-func update_mini_batch() {
+func update_mini_batch(mini_batch [][]float64, eta float64) {
 	panic("TODO")
 }
