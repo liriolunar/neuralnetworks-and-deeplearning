@@ -92,16 +92,21 @@ func sigmoid(z float64) float64 {
  * test_data: tuple of values with a desired output
  */
 func SGD(
+	test_data *[]TestData,
 	training_data []float64,
-	test_data []Pair,
 	eta float64,
-	epochs, mini_batch_size int) {
+	epochs, mini_batch_size int,
+) {
+
+	if test_data != nil {
+		panic("TODO")
+	}
 	panic("TODO")
 }
 
-type Pair struct {
-	K []float64
-	V int
+type TestData struct {
+	Input  []float64
+	Output int
 }
 
 /*
