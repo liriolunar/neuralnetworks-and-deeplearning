@@ -73,10 +73,6 @@ func (nn *Network) FeedForward(a []float64) []float64 {
 	return a
 }
 
-func sigmoid(z float64) float64 {
-	return 1.0 / (1.0 + math.Exp(-z))
-}
-
 /*
  * Stochastic Gradient Descent (SGD)
  * can be used to sped-up learning by
@@ -91,28 +87,37 @@ func sigmoid(z float64) float64 {
  * eta: learning rate
  * test_data: tuple of values with a desired output
  */
-func SGD(
+func (nn *Network) SGD(
 	test_data *[]TestData,
 	training_data []float64,
 	eta float64,
 	epochs, mini_batch_size int,
 ) {
 
-	if test_data != nil {
-		panic("TODO")
-	}
-	panic("TODO")
-}
-
-type TestData struct {
-	Input  []float64
-	Output int
+	// epoch -> um ciclo
+	// para cada ciclo pegar um dado de treino aleatorio
+	// (caso exista o training data)
+	// em cada mini batch montado a partir do mini_batch_size
+	// atualizar com a func update_mini_batch com o eta
 }
 
 /*
  * mini_batch
  * eta
  */
-func update_mini_batch(mini_batch [][]float64, eta float64) {
-	panic("TODO")
+func (nn *Network) UpdateMiniBatch(mini_batch [][]float64, eta float64) { panic("TODO") }
+
+func (nn *Network) Evaluate(test_data []float64) { panic("TODO") }
+
+func (nn *Network) Backprop(x, y []float64) { panic("TODO") }
+
+func (nn *Network) CostDerivate(output_activations []float64, y float64) { panic("TODO") }
+
+func sigmoid(z float64) float64 { return 1.0 / (1.0 + math.Exp(-z)) }
+
+func sigmoid_prime(z float64) float64 { return sigmoid(z) * (1 - sigmoid(z)) }
+
+type TestData struct {
+	Input  []float64
+	Output int
 }
