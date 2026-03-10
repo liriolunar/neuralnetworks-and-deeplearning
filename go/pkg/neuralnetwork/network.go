@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math"
 
-	god "github.com/luiztapioca/neuralnetworks-and-deeplearning/data"
+	god "github.com/luiztapioca/neuralnetworks-and-deeplearning/pkg/data"
 )
 
 type Network struct {
