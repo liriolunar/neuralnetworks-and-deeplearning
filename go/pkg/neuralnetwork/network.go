@@ -3,6 +3,7 @@ package nn
 import (
 	"fmt"
 	"math"
+	"math/rand/v2"
 
 	god "github.com/luiztapioca/neuralnetworks-and-deeplearning/pkg/data"
 )
@@ -99,13 +100,36 @@ func (nn *Network) SGD(
 	// (caso exista o training data)
 	// em cada mini batch montado a partir do mini_batch_size
 	// atualizar com a func update_mini_batch com o eta
+
+	n := len(training_data)
+	for epoch := range epochs {
+		rand.Shuffle(n, func(i, j int) {
+			training_data[i], training_data[j] = training_data[j], training_data[i]
+		})
+		var mini_batches [][]float64
+		for k := 0; k < n; k += mini_batch_size {
+			mini_batches = append(mini_batches, training_data[k:k+mini_batch_size])
+		}
+
+		for _, mini_batch := range mini_batches {
+			nn.UpdateMiniBatch(mini_batch, eta)
+		}
+
+		if test_data != nil {
+			// fmt.Printf("Epoch %d: %d/%d", epoch, )
+			panic("TODO")
+		} else {
+			fmt.Printf("Epoch %d complete", epoch)
+		}
+	}
+
 }
 
 /*
  * mini_batch
  * eta
  */
-func (nn *Network) UpdateMiniBatch(mini_batch [][]float64, eta float64) { panic("TODO") }
+func (nn *Network) UpdateMiniBatch(mini_batch []float64, eta float64) { panic("TODO") }
 
 func (nn *Network) Evaluate(test_data []float64) { panic("TODO") }
 
