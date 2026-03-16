@@ -74,33 +74,24 @@ func (nn *Network) FeedForward(a []float64) []float64 {
 	return a
 }
 
-/*
- * Stochastic Gradient Descent (SGD)
- * can be used to sped-up learning by
- * the idea is to compute a estimate
- * for cost function in a mini-batch
- * of inputs randomly chosen x_1,...,x_n
- * basically is an array of random inputs
- *
- * training_data: array of inputs
- * epochs: number of passes in the training data
- * mini_batch_size: size of the group that will estimate the cost
- * eta: learning rate
- * test_data: tuple of values with a desired output
- */
+// Stochastic Gradient Descent (SGD)
+// can be used to sped-up learning by
+// the idea is to compute a estimate
+// for cost function in a mini-batch
+// of inputs randomly chosen x_1,...,x_n
+// basically is an array of random inputs
+//
+// training_data: array of inputs
+// epochs: number of passes in the training data
+// mini_batch_size: size of the group that will estimate the cost
+// eta: learning rate
+// test_data: tuple of values with a desired output
 func (nn *Network) SGD(
 	test_data *[]TestData,
 	training_data []float64,
 	eta float64,
 	epochs, mini_batch_size int,
 ) {
-
-	// epoch -> um ciclo
-	// para cada ciclo pegar um dado de treino aleatorio
-	// (caso exista o training data)
-	// em cada mini batch montado a partir do mini_batch_size
-	// atualizar com a func update_mini_batch com o eta
-
 	n := len(training_data)
 	for epoch := range epochs {
 		rand.Shuffle(n, func(i, j int) {
@@ -116,8 +107,7 @@ func (nn *Network) SGD(
 		}
 
 		if test_data != nil {
-			// fmt.Printf("Epoch %d: %d/%d", epoch, )
-			panic("TODO")
+			fmt.Printf("Epoch %d %d/%d", epoch, nn.Evaluate(test_data), len(*test_data))
 		} else {
 			fmt.Printf("Epoch %d complete", epoch)
 		}
@@ -125,13 +115,23 @@ func (nn *Network) SGD(
 
 }
 
-/*
- * mini_batch
- * eta
- */
 func (nn *Network) UpdateMiniBatch(mini_batch []float64, eta float64) { panic("TODO") }
 
-func (nn *Network) Evaluate(test_data []float64) { panic("TODO") }
+// Avaliar se a rede acertou ou não
+// levando em considerção camada de ativação e resultado esperado
+func (nn *Network) Evaluate(test_data *[]TestData) int {
+	if test_data == nil {
+		panic("ponteiro vazio")
+	}
+
+	correct := 0
+	for _, data := range *test_data {
+		if god.ArgMax(nn.FeedForward(data.Input)) == data.Output {
+			correct++
+		}
+	}
+	return correct
+}
 
 func (nn *Network) Backprop(x, y []float64) { panic("TODO") }
 

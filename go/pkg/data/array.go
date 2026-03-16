@@ -16,3 +16,18 @@ func Zip[M, N any](m []M, n []N) iter.Seq2[M, N] {
 		}
 	}
 }
+
+func ArgMax[T ~int | float64](arr []T) int {
+	if len(arr) == 1 {
+		return 0
+	}
+
+	max := 0
+	for i := range arr {
+		if arr[i] > arr[max] {
+			max = i
+		}
+	}
+
+	return max
+}
