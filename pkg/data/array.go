@@ -17,6 +17,7 @@ func Zip[M, N any](m []M, n []N) iter.Seq2[M, N] {
 	}
 }
 
+// Returns de index for the greater number in the slice
 func ArgMax[T ~int | float64](arr []T) int {
 	if len(arr) == 1 {
 		return 0

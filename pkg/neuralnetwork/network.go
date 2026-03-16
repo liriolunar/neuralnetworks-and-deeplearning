@@ -107,7 +107,7 @@ func (nn *Network) SGD(
 		}
 
 		if test_data != nil {
-			fmt.Printf("Epoch %d %d/%d", epoch, nn.Evaluate(test_data), len(*test_data))
+			fmt.Printf("Epoch %d %d/%d", epoch, nn.Evaluate(*test_data), len(*test_data))
 		} else {
 			fmt.Printf("Epoch %d complete", epoch)
 		}
@@ -119,13 +119,9 @@ func (nn *Network) UpdateMiniBatch(mini_batch []float64, eta float64) { panic("T
 
 // Avaliar se a rede acertou ou não
 // levando em considerção camada de ativação e resultado esperado
-func (nn *Network) Evaluate(test_data *[]TestData) int {
-	if test_data == nil {
-		panic("ponteiro vazio")
-	}
-
+func (nn *Network) Evaluate(test_data []TestData) int {
 	correct := 0
-	for _, data := range *test_data {
+	for _, data := range test_data {
 		if god.ArgMax(nn.FeedForward(data.Input)) == data.Output {
 			correct++
 		}
