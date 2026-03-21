@@ -87,8 +87,8 @@ func (nn *Network) FeedForward(a []float64) []float64 {
 // eta: learning rate
 // test_data: tuple of values with a desired output
 func (nn *Network) SGD(
-	test_data *[]TestData,
-	training_data []float64,
+	test_data *[]Data,
+	training_data []Data,
 	eta float64,
 	epochs, mini_batch_size int,
 ) {
@@ -97,9 +97,15 @@ func (nn *Network) SGD(
 		rand.Shuffle(n, func(i, j int) {
 			training_data[i], training_data[j] = training_data[j], training_data[i]
 		})
-		var mini_batches [][]float64
+		var mini_batches [][]Data
 		for k := 0; k < n; k += mini_batch_size {
-			mini_batches = append(mini_batches, training_data[k:k+mini_batch_size])
+			offset := k + mini_batch_size
+
+			if n == min(offset, n) {
+				offset = n
+			}
+
+			mini_batches = append(mini_batches, training_data[k:offset])
 		}
 
 		for _, mini_batch := range mini_batches {
@@ -107,19 +113,25 @@ func (nn *Network) SGD(
 		}
 
 		if test_data != nil {
-			fmt.Printf("Epoch %d %d/%d", epoch, nn.Evaluate(*test_data), len(*test_data))
+			fmt.Printf("Epoch %d %d/%d\n", epoch, nn.Evaluate(*test_data), len(*test_data))
 		} else {
-			fmt.Printf("Epoch %d complete", epoch)
+			fmt.Printf("Epoch %d complete\n", epoch)
 		}
 	}
 
 }
 
-func (nn *Network) UpdateMiniBatch(mini_batch []float64, eta float64) { panic("TODO") }
+func (nn *Network) UpdateMiniBatch(mini_batch []Data, eta float64) {
+	/*
+	 * make a nabla b and w and update weights and biases
+	 */
+
+	fmt.Println(mini_batch)
+}
 
 // Avaliar se a rede acertou ou não
 // levando em considerção camada de ativação e resultado esperado
-func (nn *Network) Evaluate(test_data []TestData) int {
+func (nn *Network) Evaluate(test_data []Data) int {
 	correct := 0
 	for _, data := range test_data {
 		if god.ArgMax(nn.FeedForward(data.Input)) == data.Output {
@@ -137,7 +149,7 @@ func sigmoid(z float64) float64 { return 1.0 / (1.0 + math.Exp(-z)) }
 
 func sigmoid_prime(z float64) float64 { return sigmoid(z) * (1 - sigmoid(z)) }
 
-type TestData struct {
+type Data struct {
 	Input  []float64
 	Output int
 }
