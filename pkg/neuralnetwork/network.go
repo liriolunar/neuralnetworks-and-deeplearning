@@ -123,10 +123,14 @@ func (nn *Network) SGD(
 
 func (nn *Network) UpdateMiniBatch(mini_batch []Data, eta float64) {
 	/*
-	 * make a nabla b and w and update weights and biases
+	* update weights and biases using SGD via backpropagation
+	* to a single mini-batch -> (x,y)
 	 */
 
-	fmt.Println(mini_batch)
+	for _, batch := range mini_batch {
+		fmt.Println(batch)
+		// delta_nabla_w, delta_nabla_b := nn.Backprop(batch.Input, batch.Output)
+	}
 }
 
 // Avaliar se a rede acertou ou não
@@ -141,7 +145,16 @@ func (nn *Network) Evaluate(test_data []Data) int {
 	return correct
 }
 
-func (nn *Network) Backprop(x, y []float64) { panic("TODO") }
+func (nn *Network) Backprop(x, y float64) ([][]float64, [][][]float64) {
+	nabla_b := make([][]float64, nn.Layers)
+	nabla_w := make([][][]float64, nn.Layers)
+
+	activation := x
+	activations := make([][][]float64, nn.Layers)
+	zs := make([][][]float64, nn.Layers)
+
+	return nabla_b, nabla_w
+}
 
 func (nn *Network) CostDerivate(output_activations []float64, y float64) { panic("TODO") }
 
